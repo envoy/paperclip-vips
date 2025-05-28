@@ -136,8 +136,12 @@ module Paperclip
       strip = @processed_strip || false
 
       case @format.to_s.downcase
-      when ".jpeg", ".jpg", "jpeg", "jpg", "webp"
+      when ".jpeg", ".jpg", "jpeg", "jpg"
         thumbnail.jpegsave(path, Q: quality, strip:)
+      when ".webp", "webp"
+        # For WebP, don't strip if image has alpha channel to preserve transparency
+        webp_strip = strip && !thumbnail.has_alpha?
+        thumbnail.webpsave(path, Q: quality, strip: webp_strip)
       when ".gif", "gif"
         thumbnail.magicksave(path, strip:) # No quality for GIF
       when ".png", "png"
