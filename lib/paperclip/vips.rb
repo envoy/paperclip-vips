@@ -137,16 +137,16 @@ module Paperclip
 
       case @format.to_s.downcase
       when ".jpeg", ".jpg", "jpeg", "jpg"
-        thumbnail.jpegsave(path, Q: quality, strip:)
+        thumbnail.jpegsave(path, Q: quality, strip: strip)
       when ".webp", "webp"
         # For WebP, don't strip if image has alpha channel to preserve transparency
         webp_strip = strip && !thumbnail.has_alpha?
         thumbnail.webpsave(path, Q: quality, strip: webp_strip)
       when ".gif", "gif"
-        thumbnail.magicksave(path, strip:) # No quality for GIF
+        thumbnail.magicksave(path, strip: strip) # No quality for GIF
       when ".png", "png"
         compression = 9 - (quality / 11.1).floor # Map 0-100 to 9-0
-        thumbnail.pngsave(path, compression:, strip:)
+        thumbnail.pngsave(path, compression: compression, strip: strip)
       else
         thumbnail.write_to_file(path) # Fallback
       end
